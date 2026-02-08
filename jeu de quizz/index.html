@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Qui Veut Gagner des Millions - 155 Q</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <div class="main-panel">
+            <div class="top-bar">
+                <div class="jokers">
+                    <button id="j-50" class="joker-btn" onclick="utiliser5050()">50:50</button>
+                    <button id="j-pub" class="joker-btn" onclick="utiliserPublic()">👥 Public</button>
+                </div>
+                <div id="timer-box">30</div>
+                <button id="sound-toggle" class="joker-btn">🔊 Son: ON</button>
+            </div>
+
+            <div class="question-box">
+                <p id="question-text">Bienvenue ! Appuyez sur JOUER pour commencer.</p>
+            </div>
+
+            <div class="answers-grid">
+                <button class="answer-btn" onclick="verifierReponse(0)"><span class="label">A:</span> <span class="text"></span></button>
+                <button class="answer-btn" onclick="verifierReponse(1)"><span class="label">B:</span> <span class="text"></span></button>
+                <button class="answer-btn" onclick="verifierReponse(2)"><span class="label">C:</span> <span class="text"></span></button>
+                <button class="answer-btn" onclick="verifierReponse(3)"><span class="label">D:</span> <span class="text"></span></button>
+            </div>
+        </div>
+
+        <div class="side-panel">
+            <div class="record-box">RECORD: <span id="best-score">0</span></div>
+            <ul id="money-ladder">
+                <li data-idx="14">15 - 1 000 000 €</li>
+                <li data-idx="13">14 - 300 000 €</li>
+                <li data-idx="12">13 - 150 000 €</li>
+                <li data-idx="11">12 - 72 000 €</li>
+                <li data-idx="10">11 - 48 000 €</li>
+                <li data-idx="9" class="safe">10 - 24 000 €</li>
+                <li data-idx="8">9 - 12 000 €</li>
+                <li data-idx="7">8 - 6 000 €</li>
+                <li data-idx="6">7 - 3 000 €</li>
+                <li data-idx="5" class="safe">6 - 1 500 €</li>
+                <li data-idx="4">5 - 800 €</li>
+                <li data-idx="3">4 - 500 €</li>
+                <li data-idx="2">3 - 300 €</li>
+                <li data-idx="1">2 - 200 €</li>
+                <li data-idx="0">1 - 100 €</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="modal-pub" class="overlay hidden">
+        <div class="modal">
+            <h3>Sondage du Public</h3>
+            <div class="chart">
+                <div class="bar-group"><div id="bar-0" class="bar"></div><span>A</span></div>
+                <div class="bar-group"><div id="bar-1" class="bar"></div><span>B</span></div>
+                <div class="bar-group"><div id="bar-2" class="bar"></div><span>C</span></div>
+                <div class="bar-group"><div id="bar-3" class="bar"></div><span>D</span></div>
+            </div>
+            <button class="btn-action" onclick="fermerModale('modal-pub')">RETOUR</button>
+        </div>
+    </div>
+
+    <div id="modal-end" class="overlay">
+        <div class="modal">
+            <h1 id="end-title">QUI VEUT GAGNER DES MILLIONS</h1>
+            <p id="end-msg">Prêt à tester votre culture ?</p>
+            <button class="btn-action pulse" onclick="recommencer()">JOUER</button>
+        </div>
+    </div>
+
+    <audio id="s-start" src="https://pixabay.com/music/download/dark-engine-logo-111439.mp3?filename=dark-engine-logo-111439.mp3"></audio>
+    <audio id="s-correct" src="https://pixabay.com/music/download/success-1-6297.mp3?filename=success-1-6297.mp3"></audio>
+    <audio id="s-wrong" src="https://pixabay.com/music/download/negative_beeps-6008.mp3?filename=negative_beeps-6008.mp3"></audio>
+    <audio id="s-ambience" src="https://pixabay.com/music/download/the-tension-112135.mp3?filename=the-tension-112135.mp3" loop></audio>
+            <script src="script.js"></script>
+</body>
+</html>
